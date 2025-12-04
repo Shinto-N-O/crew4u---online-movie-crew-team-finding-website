@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Studio Slot Booking System</title>
+  <style>
+    .app-bar {
+      background-color: #333;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 5px;
+      width: 200px;
+    }
+
+    .form-group input[type="submit"] {
+      width: auto;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .ticket {
+      margin-top: 20px;
+      background-color: #000;
+      color: #fff;
+      padding: 10px;
+      width: 300px;
+      text-align: center;
+    }
+
+    .next-page {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border: 1px solid #ddd;
+      display: inline-block;
+    }
+
+    .next-page button {
+      padding: 5px 10px;
+      background-color: #333;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    body {
+        background-image: url('http://wallpapercave.com/wp/yp0tYjY.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+        padding: 0;
+      }
+  </style>
+</head>
+<body>
+  <div class="app-bar">
+    <h1>Studio Slot Booking System</h1>
+  </div>
+
+  <div class="container">
+    <form>
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="slot">Select a slot:</label>
+        <select id="slot" name="slot" required>
+          <option value="" disabled selected>Select a slot</option>
+          <option value="slot1">Slot 1: 9 AM - 11 AM</option>
+          <option value="slot2">Slot 2: 11 AM - 1 PM</option>
+          <option value="slot3">Slot 3: 2 PM - 4 PM</option>
+          <option value="slot4">Slot 4: 4 PM - 6 PM</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <input type="submit" value="Book Slot">
+      </div>
+    </form>
+
+    <div id="ticket" class="ticket" style="display: none;"></div>
+
+    <div class="next-page">
+      <button id="nextButton" style="display: none;">Next Page</button>
+    </div>
+  </div>
+
+  <script>
+    var bookedSlots = [];
+
+    function generateTicketID() {
+      var ticketID = '';
+      var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      var charactersLength = characters.length;
+      for (var i = 0; i < 5; i++) {
+        ticketID += characters.charAt(Math.floor(Math.random() * charactersLength));
+      }
+      return ticketID;
+    }
+
+    document.querySelector('form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      var name = document.getElementById('name').value;
+      var email = document.getElementById('email').value;
+      var date = document.getElementById('date').value;
+      var slot = document.getElementById('slot').value;
+
+      var bookedSlot = {
+        name: name,
+        email: email,
+        date: date,
+        slot: slot
+      };
+
+      bookedSlots.push(bookedSlot);
+
+      // Clear form inputs
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('date').value = '';
+      document.getElementById('slot').value = '';
+
+      var ticketID = generateTicketID();
+      var ticketHTML = `
+        <h2>Ticket Details</h2>
+        <p><strong>Ticket ID:</strong> ${ticketID}</p>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Date:</strong> ${date}</p>
+        <p><strong>Slot:</strong> ${slot}</p>
+        <p><strong>ticket id shiuld be noted before clicking next page</strong></p> 
+      `;
+
+      var ticketElement = document.getElementById('ticket');
+      ticketElement.innerHTML = ticketHTML;
+      ticketElement.style.display = 'block';
+
+      var nextButton = document.getElementById('nextButton');
+      nextButton.style.display = 'block';
+
+      console.log('Slot booked:', bookedSlot);
+      console.log('Ticket ID:', ticketID);
+    });
+
+    document.getElementById('nextButton').addEventListener('click', function() {
+      // Redirect to the next page
+      window.location.href = "stutic";
+    });
+  </script>
+</body>
+</html>

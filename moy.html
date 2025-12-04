@@ -1,0 +1,195 @@
+<html>
+<head>
+  <title>Distribution</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+   <!-- Font Awesome CSS -->
+  <style>
+    /* Add some basic styling to the page */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      background-color: #ede550;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+    .turf1{
+      height:200px;
+      width:300px;
+
+    }
+    #amenities {
+      display: flex;
+      flex-wrap: ;
+      justify-content: 150px;
+      margin: 10px;
+      max-width: 1px;
+    }
+
+    .amenity {
+      margin: 10px;
+      text-align: ;
+    }
+
+    .amenity i {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #dedede;
+      border-radius: 5px;
+    }
+.pricing-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pricing-card-item {
+      width: 200px;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      color: #333;
+    }
+
+    .pricing-card-item:nth-child(1) {
+      background-color: #c7f3e8;
+    }
+
+    .pricing-card-item:nth-child(2) {
+      background-color: #a1eac6;
+    }
+
+    .pricing-card-item:nth-child(3) {
+      background-color: #7be1a8;
+    }
+
+    .pricing-card-item h3 {
+      margin-top: 0;
+    }
+
+    .pricing-card-item p {
+      margin-bottom: 0;
+    }
+	.my-button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .my-button:hover {
+      background-color: #45a049;
+    }
+    h1 {
+      margin: 0;
+      padding: 0;
+      color: #333333;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h3 {
+      margin: 10px 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"], input[type="date"], input[type="time"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribution</title>
+  <link rel="stylesheet" href="styles.css"> <!-- External CSS file -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"> <!-- Font Awesome CSS -->
+</head>
+<body>
+  <div class="header">
+    <h1>Crew4u DISTRIBUTION PARTNER</h1>
+    <button onclick="window.location.href='c4d';" class="my-button">APPOINTMENT</button>
+    
+  </div>
+  <div class="container">
+    
+    <center>
+  <img src = "https://st3.depositphotos.com/3009543/19586/i/600/depositphotos_195862438-stock-photo-equipment-elements-cinema-wooden-table.jpg"
+    </center>
+
+
+    <p>
+      Crew4u is a leading film distribution company in Malayalam Film Industry.<br>
+      Crew4u Studio office is situated in Koorkencherry,Thrissur.
+       They are open from 9.00 AM to 6.00 PM.
+       You can book an appoinment for distribution related queries
+     </p>
+
+
+    <form action="" method="POST">
+      {%csrf_token%}
+      <section>
+        <h2>Leading Distributor Of Mollywood</h2>
+      </section>
+
+      <section id="amenities">
+        
+        <br><br>
+        <div class="amenity">
+          
+          <b>World Wide Release</b>
+          
+        </div>
+        <div class="amenity">
+          
+          <b>600+Theatres</b>
+          
+        </div>
+        <div class="amenity">
+          
+          <b>Qube digital cinema</b>
+          
+        </div>
+       
+      </section>
+      
+	<section>
+	<p>"We need good contents other than massive starcast"</p>
+	<center>      
+	
+    
+	</center>
+   
+    </form>
+    
+  
+</body>
+
+</html>

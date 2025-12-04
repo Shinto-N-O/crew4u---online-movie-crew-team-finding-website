@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Appointment Booking</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background: url("https://images.designtrends.com/wp-content/uploads/2016/03/29115235/Abstract-Plain-White-Wallpaper-.jpg")
+            
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+        }
+        .navbar {
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    
+
+    <!-- Page Content -->
+    <div class="container">
+        <form method="POST" autocomplete="on">
+            {% csrf_token %}
+        <h1 style="background-Color:grey">CONGRATULATIONS.....YOUR TICKET REQUEST IS APPROVED....</h1>   
+        <h2 style="color:orange">   NB : IF YOUR BOOKING SLOT HAS BUSY SHEDULE , YOUR TICKET WILL BE CANCELLED AND WE WILL INFORM THIS IN YOUR EMAIL AND WE WILL CONTACT 
+            YOU IMMEDIATLY FOR THE SOLUTION
+        </h2> 
+        <h2>GET TICKET HERE</h2>
+
+        <!-- Appointment Booking Form -->
+        <form>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="Name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="name">ticket id </label>
+                <input type="text" id="name" name="tic_id" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email">duration of time</label> 
+                <input type="type" id="email" name="time" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phno" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="mail" class="form-control" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+
+            <p>
+                after submiting this form ,we will update your ticket soon in email...
+                and ticket should be download and give it in film city</p>
+
+             <p>   NB : IF YOUR BOOKING SLOT HAS BUSY SHEDULE , YOUR TICKET WILL BE CANCELLED AND WE WILL INFORM THIS IN YOUR EMAIL AND WE WILL CONTACT 
+                YOU IMMEDIATLY FOR THE SOLUTION
+            </p>
+        </form>
+    </div>
+
+    <!-- Bootstrap Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

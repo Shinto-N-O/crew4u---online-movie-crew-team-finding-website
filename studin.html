@@ -1,0 +1,215 @@
+<html>
+<head>
+  <title>Studio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+   <!-- Font Awesome CSS -->
+  <style>
+    /* Add some basic styling to the page */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      background-color: #d0cfcf;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+    .turf1{
+      height:200px;
+      width:300px;
+
+    }
+    #amenities {
+      display: flex;
+      flex-wrap: ;
+      justify-content: 150px;
+      margin: 10px;
+      max-width: 1px;
+    }
+
+    .amenity {
+      margin: 10px;
+      text-align: ;
+    }
+
+    .amenity i {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #f4f4f4;
+      border-radius: 5px;
+    }
+.pricing-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pricing-card-item {
+      width: 200px;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      color: #333;
+    }
+
+    .pricing-card-item:nth-child(1) {
+      background-color: #999b9b;
+    }
+
+    .pricing-card-item:nth-child(2) {
+      background-color: #9c9c9c;
+    }
+
+    .pricing-card-item:nth-child(3) {
+      background-color: #c3cdc7;
+    }
+
+    .pricing-card-item h3 {
+      margin-top: 0;
+    }
+
+    .pricing-card-item p {
+      margin-bottom: 0;
+    }
+	.my-button {
+      padding: 10px 20px;
+      background-color: #444444;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .my-button:hover {
+      background-color: #0f100f;
+    }
+    h1 {
+      margin: 0;
+      padding: 0;
+      color: #333333;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h3 {
+      margin: 10px 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"], input[type="date"], input[type="time"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #dedede;
+    }
+    input[type="submit"] {
+      background-color: #dddddd;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background-color: #101010;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio</title>
+  <link rel="stylesheet" href="styles.css"> <!-- External CSS file -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"> <!-- Font Awesome CSS -->
+</head>
+<body>
+  <div class="header">
+    <h1>Crew4u Studio</h1>
+    <button onclick="window.location.href='studio';" class="my-button">NEXT</button>
+  </div>
+  <div class="container">
+    
+    <center>
+  <img src = "https://media.istockphoto.com/id/1251714258/video/pan-shot-of-a-professional-microphone-for-dubbing-and-voice-over-in-the-sound-recording.jpg?s=640x640&k=20&c=LPeCxGs6SkOf-m0HbmvML89NZ7fUgPJHR7YEODasxsk=" class="turf1" >
+    </center>
+
+<center>
+    <p>
+      Location: Koorkencherry, Thrissur.<br>
+      Crew4u Studio is situated in an area of 3000 sq. ft.
+       They are open from 9.00 AM to 11.00 PM.
+     </p>
+    </center>
+
+    <form action="" method="POST">
+      {%csrf_token%}
+      <section><center>
+        <h2>Facilities For Following Works</h2>
+      </section>
+
+      <section id="amenities">
+        
+        <br><br>
+        <div class="amenity">
+          
+          <b>Dubbing</b>
+          
+        </div>
+        <div class="amenity">
+          
+          <b>Music</b>
+          
+        </div>
+        <div class="amenity">
+          
+          <b>Editing & DI</b>
+          
+        </div>
+        <div class="amenity">
+          
+          <b>SFX</b>
+       
+          
+        </div></center>
+      </section>
+      
+	<section><center> 
+	<p>Note:Facilities are provided according the booking</p>
+	     
+	
+	</center>
+      
+    </form>
+  </div>
+  <section><center>
+    <h3>Pricing on Weekdays</h3></center>
+        <div class="pricing-card">
+      <div class="pricing-card-item">
+        <h3>1 hour</h3>
+        <p>300</p>
+      </div>
+      <div class="pricing-card-item">
+        <h3>half day 9am to 12:30 pm</h3>
+        <p>900</p>
+      </div>
+      <div class="pricing-card-item">
+        <h3>full day 9am to 11 pm </h3>
+        <p>2500</p>
+      </div>
+    </section>
+  <center>
+  <p>Pricing will change accoding to weekends/holidays</p>
+</center>
+  
+</body>
+</html>

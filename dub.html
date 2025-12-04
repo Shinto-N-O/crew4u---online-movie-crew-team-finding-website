@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auditorium Booking System</title>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <style>
+    
+    body {
+        background-image: url('http://wallpapercave.com/wp/yp0tYjY.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+    .app-bar {
+      background-color: #333;
+      color: #fff;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between; /* Align items on the horizontal axis */
+      align-items: center;
+      
+    }
+    .app-bar-title {
+        flex: 1;
+        text-align: center;
+    }
+    .app-bar a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 80vh;
+    }
+    .booking-section {
+      padding: 20px;
+    }
+    .half-day {
+      background-color: #ffd700;
+    }
+    .full-day {
+      background-color: #00ff00;
+    }
+    .ticket {
+      border: 1px solid #ccc;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .next-page-button {
+        display: inline-block;
+        background-color: #333;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.3s ease;
+      }
+      .next-page-button:hover {
+        background-color: #555;
+      }
+  </style>
+  <script>
+    
+    $(document).ready(function() {
+      var bookedSlots = [];
+      var ticketIdCounter = 1;
+
+      function isSlotBooked(date, slot) {
+        return bookedSlots.some(function(booking) {
+          return booking.date === date && booking.slot === slot;
+        });
+      }
+
+      function bookSlot(date, slot, clientDetails) {
+        var ticketId = 'T' + ticketIdCounter++;
+        bookedSlots.push({ ticketId: ticketId, date: date, slot: slot, clientDetails: clientDetails });
+        $('#' + date + '_' + slot).addClass('booked');
+        $('#' + date + '_' + slot).prop('disabled', true);
+        return ticketId;
+      }
+
+      function unbookSlot(date, slot) {
+        var index = bookedSlots.findIndex(function(booking) {
+          return booking.date === date && booking.slot === slot;
+        });
+        if (index > -1) {
+          bookedSlots.splice(index, 1);
+          $('#' + date + '_' + slot).removeClass('booked');
+          $('#' + date + '_' + slot).prop('disabled', false);
+        }
+      }
+
+      $('#datepicker').datepicker({
+        dateFormat: 'yy-mm-dd',
+        onSelect: function(dateText, inst) {
+          $('.slot').prop('disabled', false);
+          $('.slot').removeClass('booked');
+          $('#selectedDate').text(dateText);
+        }
+      });
+
+      $('.slot').click(function() {
+        var slot = $(this).attr('id');
+        var parts = slot.split('_');
+        var date = $('#datepicker').val();
+
+        if (!date) {
+          alert('Please select a date!');
+          return;
+        }
+
+        if (isSlotBooked(date, slot)) {
+          alert('This slot is already booked!');
+        } else {
+          var clientName = prompt('Please enter your name:');
+          var clientEmail = prompt('Please enter your email:');
+          var clientDetails = {
+            name: clientName,
+            email: clientEmail
+          };
+
+          if (clientName && clientEmail) {
+            var ticketId = bookSlot(date, slot, clientDetails);
+            generateTicket(ticketId, date, slot, clientDetails);
+            alert('Slot booked successfully! Check your email for the ticket.');
+          } else {
+            alert('Client details are required to book the slot.');
+          }
+        }
+      });
+
+      $('.booked').click(function() {
+        var slot = $(this).attr('id');
+        var parts = slot.split('_');
+        var date = $('#datepicker').val();
+
+        if (!date) {
+          alert('Please select a date!');
+          return;
+        }
+
+        if (confirm('Are you sure you want to unbook this slot?')) {
+          unbookSlot(date, slot);
+          alert('Slot unbooked successfully!');
+        }
+      });
+
+      
+
+      function generateTicket(ticketId, date, slot, clientDetails) {
+        var ticket = `
+          <div class="ticket">
+            <h3>Booking Details:</h3>
+            <p><strong>Ticket ID:</strong> ${ticketId}</p>
+            <p><strong>Date:</strong> ${date}</p>
+            <p><strong>Slot:</strong> ${slot}</p>
+            <p><strong>Name:</strong> ${clientDetails.name}</p>
+            <p><strong>Email:</strong> ${clientDetails.email}</p>
+          </div>
+          <div class="next-page">
+            <a href="fcty" class="next-page-button">GET TICKET</a>
+        `;
+        $('#ticketContainer').html(ticket);
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="app-bar">
+    <h1>FILM CITY BOOKING</h1>
+    <div>
+      <a href="#">Help</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="booking-section">
+      <h2>Select a Date and Time Slot:</h2>
+    
+      <label for="datepicker">Select Date:</label>
+      <input type="text" id="datepicker">
+
+      <h3>Half-Day Slot:</h3>
+      <table>
+        <tr>
+          <td>Date</td>
+          <td>Slot</td>
+        </tr>
+        <tr>
+          <td><span id="selectedDate"></span></td>
+          <td><button id="half_day" class="slot">Book</button></td>
+        </tr>
+      </table>
+
+      <h3>Full-Day Slot:</h3>
+      <table>
+        <tr>
+          <td>Date</td>
+          <td>Slot</td>
+        </tr>
+        <tr>
+          <td><span id="selectedDate"></span></td>
+          <td><button id="full_day" class="slot">Book</button></td>
+        </tr>
+      </table>
+
+      <div id="ticketContainer"></div><a href="#"></a>
+    </div>
+    
+  </div>
+  
+</body>
+</html>
